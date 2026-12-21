@@ -10,6 +10,7 @@ from video_generation.providers.siliconflow import SiliconFlowVideoGenerator
 from video_generation.providers.runway import RunwayVideoGenerator
 from video_generation.providers.zhipu import ZhipuVideoGenerator
 from video_generation.providers.luma import LumaVideoGenerator
+from video_generation.providers.acedatacloud_seedance import AceDataCloudSeedanceGenerator
 
 __all__ = [
     "TongyiVideoGenerator",
@@ -20,4 +21,5 @@ __all__ = [
     "RunwayVideoGenerator",
     "ZhipuVideoGenerator",
     "LumaVideoGenerator",
+    "AceDataCloudSeedanceGenerator",
 ]

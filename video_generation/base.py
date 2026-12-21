@@ -15,6 +15,7 @@ class VideoProvider(Enum):
     RUNWAY = "runway"  # Runway
     ZHIPU = "zhipu"  # 智谱AI
     LUMA = "luma"  # Luma Labs
+    ACEDATACLOUD_SEEDANCE = "acedatacloud_seedance"
 
 
 class TaskStatus(Enum):

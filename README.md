@@ -12,6 +12,7 @@
 - Runway
 - 智谱AI (Zhipu)
 - Luma Labs
+- Ace Data Cloud Seedance
 
 ## 功能特点
 
@@ -139,6 +140,35 @@ request = ImageToVideoRequest(
 
 response = generator.image_to_video(request)
 ```
+
+### Ace Data Cloud Seedance
+
+```python
+import os
+
+from video_generation.base import TextToVideoRequest, VideoProvider
+from video_generation.factory import VideoGeneratorFactory
+
+generator = VideoGeneratorFactory.create_generator(
+    VideoProvider.ACEDATACLOUD_SEEDANCE,
+    os.environ["ACEDATACLOUD_API_TOKEN"],
+)
+task = generator.text_to_video(
+    TextToVideoRequest(
+        prompt="一只纸船沿着雨后路面的小水沟漂流，低机位跟拍",
+        duration=5,
+        resolution="720p",
+        aspect_ratio="16:9",
+    )
+)
+
+# 保存外层 task_id，后续用它查询同一任务。
+status = generator.get_task_status(task.task_id)
+```
+
+默认使用 Seedance 2.0 Fast。图片请求中的 `image_url` 用作首帧，`reference_url` 用于 Seedance 2.x 主体参考。接口使用 `aspect_ratio`、`resolution`、`duration` 与 `seed`。宽高只用于计算未显式指定的宽高比，接口没有独立的 FPS、负面提示词、风格或参考强度参数。
+
+生成通过托管 API 按量计费。拿到任务 ID 后用查询接口跟踪；调用超时后先确认是否已产生任务。 [生成参数](https://docs.acedata.cloud/zh-Hans/guides/seedance/seedance_videos) · [任务查询](https://docs.acedata.cloud/zh-Hans/guides/seedance/seedance_tasks)
 
 ## 任务状态查询
 

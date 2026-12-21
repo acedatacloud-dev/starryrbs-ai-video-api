@@ -8,7 +8,8 @@ from video_generation.providers import (
     SiliconFlowVideoGenerator,
     RunwayVideoGenerator,
     ZhipuVideoGenerator,
-    LumaVideoGenerator
+    LumaVideoGenerator,
+    AceDataCloudSeedanceGenerator,
 )
 
 
@@ -24,6 +25,7 @@ class VideoGeneratorFactory:
         VideoProvider.RUNWAY: RunwayVideoGenerator,
         VideoProvider.ZHIPU: ZhipuVideoGenerator,
         VideoProvider.LUMA: LumaVideoGenerator,
+        VideoProvider.ACEDATACLOUD_SEEDANCE: AceDataCloudSeedanceGenerator,
     }
 
     @classmethod
